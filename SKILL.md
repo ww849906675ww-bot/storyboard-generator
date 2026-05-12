@@ -109,6 +109,15 @@ The first storyboard's CHARACTER REFERENCE ZONE doubles as the bible.
 
 **Important: do NOT confuse a "character design sheet" (busy, multi-expression, action poses, detail callouts) with a "bible image" (clean, neutral, three-view, reference-only).** When the user says "圣经图" or "角色参考图", they want the clean reference — use Template C, not a creative design sheet.
 
+**However**, the user also frequently asks for "全方位角色板" or "角色设计板" (like the 阿鸡 and 肥婶 designs generated in 2026-05-11). These are rich creative design sheets with:
+- Multi-angle: front, side, back views
+- Expression gallery: 3-4 different facial expressions
+- Action poses: dynamic movement shots
+- Detail callouts: accessories, weapons, clothing details
+- Info panel: character name, age, height, weapon, personality keywords
+
+These design sheets are NOT Template C and are NOT useful as `reference_images`. They're for creative visualization and discussion. When the user says "全方位角色板" or references 阿鸡/肥婶, generate a rich design sheet — NOT Template C.
+
 ### First-Frame / Last-Frame Bridging
 
 Seedance 2.0 supports `first_frame` and `last_frame` roles for seamless stitching:
@@ -126,14 +135,16 @@ The last frame of each video becomes the first frame of the next — zero jump c
 
 Drag all video segments into 剪映/CapCut in order. The first-frame/last-frame bridging means no visible seams. Add crossfade transitions for polish.
 
-### Cost for 1-minute production (4 × 15s)
+**Cost for 1-minute production (4 × 15s)**
 
 | Item | Qty | Unit Cost | Total |
 |------|-----|-----------|-------|
-| Storyboard images | 4 | ¥0.2 | ¥0.8 |
-| Seedance 2.0 videos | 4 | ¥35 | ¥140 |
-| Bible image (segment 1) | 1 | already incl | — |
+| Storyboard images | 4 | ~¥0.2 | ~¥0.8 |
+| Seedance 2.0 videos | 4 | ~¥35 | ~¥140 |
+| Bible image (Template C) | 1 | already incl | — |
 | **Total** | | | **~¥140** |
+
+Notes: Pricing depends on API provider. gpt-image-2 via weelinking (sync, fast) is the active provider; Seedance via ToAPIs if needed.
 
 ## Copyright & Ethics
 
@@ -147,13 +158,14 @@ Drag all video segments into 剪映/CapCut in order. The first-frame/last-frame 
 
 Use the `toapis-image-generation` skill for actual generation — it knows the current provider (weelinking sync or ToAPIs async), size formats, and delivery method. Load it with `skill_view(name='toapis-image-generation')` before generating.
 
-Quick reference for current provider (weelinking sync):
+Quick reference for current provider (weelinking, sync mode):
 ```bash
 python3 /tmp/hermes_gen.py "...prompt..." --size "16:9"
 ```
-30-60 seconds, direct download. No polling needed.
+30-60 seconds, direct download with retry. If upstream fails, retry once.
 
 **Always deliver images via `send_message` to Feishu DM** — MEDIA tags in chat are unreliable.
+**Always show prompt to user and wait for approval before generating.**
 
 ## Pitfalls
 
